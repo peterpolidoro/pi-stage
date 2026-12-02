@@ -1,0 +1,8 @@
+# Let members of the plugdev group talk to Physik Instrumente (PI) USB devices
+# such as the C-884 (1a72:101c) through libusb, without root.
+#
+# Install:
+#   sudo cp udev/70-physik-instrumente.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload
+#   sudo udevadm trigger --subsystem-match=usb --attr-match=idVendor=1a72
+SUBSYSTEM=="usb", ATTR{idVendor}=="1a72", MODE="0660", GROUP="plugdev"

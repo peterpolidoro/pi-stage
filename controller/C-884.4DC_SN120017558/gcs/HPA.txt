@@ -1,0 +1,75 @@
+The following parameters are valid:
+0x1=	0	4	INT	Control Algorithm: Axis	P Term
+0x2=	0	4	INT	Control Algorithm: Axis	I Term
+0x3=	0	4	INT	Control Algorithm: Axis	D Term
+0x4=	0	4	INT	Control Algorithm: Axis	I Limit
+0x5=	0	4	INT	Control Algorithm: Axis	Kvff
+0x8=	0	4	FLOAT	Motion: Axis	Maximum Position Error (Phys. Unit)
+0x9=	0	4	INT	Motor Setup: Axis	Maximum Motor Output	min=0	max=32767
+0xA=	0	4	FLOAT	Motion: Axis	Maximum Closed-Loop Velocity (Phys. Unit/s)
+0xB=	0	4	FLOAT	Motion: Axis	Closed-Loop Acceleration (Phys. Unit/s^2)
+0xC=	0	4	FLOAT	Motion: Axis	Closed-Loop Deceleration (Phys. Unit/s^2)
+0xE=	0	4	INT	Stage Setup: Axis	Numerator Of The Counts-Per-Physical-Unit Factor
+0xF=	0	4	INT	Stage Setup: Axis	Denominator Of The Counts-Per-Physical-Unit Factor
+0x10=	0	4	INT	Motor Setup: Axis	output mode	(dummy)
+0x13=	0	4	INT	Stage Setup: Axis	Is Rotary Stage?	0=no	1=yes
+0x14=	0	4	INT	Stage Setup: Axis	Has Reference?	0=no	1=yes
+0x15=	0	4	FLOAT	Stage Setup: Axis	Maximum Travel In Positive Direction (Phys. Unit)
+0x16=	0	4	FLOAT	Stage Setup: Axis	Value At Reference Position (Phys. Unit)
+0x17=	0	4	FLOAT	Stage Setup: Axis	Distance From Negative Limit To Reference Position (Phys. Unit)
+0x18=	0	4	INT	Stage Setup: Axis	Limit Switch Mode	0=positive HI, negative HI	1=positive LO, negative HI	2=positive HI, negative LO	3=positive LO, negative LO
+0x1A=	0	4	INT	Stage Setup: Axis	Has Brake?	0 = has no brake, 1 = has brake
+0x2F=	0	4	FLOAT	Stage Setup: Axis	Distance From Reference Position To Positive Limit (Phys. Unit)
+0x30=	0	4	FLOAT	Stage Setup: Axis	Maximum Travel In Negative Direction (Phys. Unit)
+0x31=	0	4	INT	Stage Setup: Axis	Invert Reference?	0=no	1=yes
+0x32=	0	4	INT	Stage Setup: Axis	Has No Limit Switches?	0=has limit switches	1=has no limit switches
+0x33=	0	4	INT	Motor Setup: Axis	Motor Offset Positive	min=0	max=32767
+0x34=	0	4	INT	Motor Setup: Axis	Motor Offset Negative	min=0	max=32767
+0x36=	0	4	INT	Motion: Axis	Settling Window (Encoder Counts)
+0x3C=	0	4	CHAR	Stage Setup: Axis	Stage Name (max. 20 characters)
+0x3F=	0	4	FLOAT	Motion: Axis	Settling Time (s)
+0x47=	0	4	INT	Stage Setup: Axis	Reference Travel Direction	0=detect automatically	1=start in negative direction	2=start in positive direction
+0x48=	0	4	INT	Motor Setup: Axis	Motor Drive Offset	min=0	max=32767
+0x49=	0	4	FLOAT	Motion: Axis	Closed-Loop Velocity (Phys. Unit/s)
+0x4A=	0	4	FLOAT	Motion: Axis	Maximum Closed-Loop Acceleration (Phys. Unit/s^2)
+0x4B=	0	4	FLOAT	Motion: Axis	Maximum Closed-Loop Deceleration (Phys. Unit/s^2)
+0x50=	0	4	FLOAT	Motion: Axis	Velocity For Reference Moves (Phys. Unit/s)
+0x5A=	0	4	INT	Motion: Axis	Numerator Of The Servo-Loop Input Factor
+0x5B=	0	4	INT	Motion: Axis	Denominator Of The Servo-Loop Input Factor
+0x5C=	0	4	INT	System: Axis	Source Of Reference Signal	0=reference switch	1=dig. input 1	2=dig. input 2	3=dig. input 3	4=dig. input 4
+0x5D=	0	4	INT	System: Axis	Source Of Negative Limit Signal (bit-mapped)
+0x5E=	0	4	INT	System: Axis	Source Of Positive Limit Signal (bit-mapped)
+0x5F=	0	4	INT	System: Axis	Invert Digital Input Used For Negative Limit (bit-mapped)
+0x60=	0	4	INT	System: Axis	Invert Digital Input Used For Positive Limit (bit-mapped)
+0x61=	0	4	INT	System: Axis	Invert Direction Of Motion For Joystick-Controlled Axis?	0=no	1=yes
+0x63=	0	4	FLOAT	Stage Setup: Axis	Distance Between Limit And Hard Stop (Phys. Unit)
+0x70=	0	4	INT	Stage Setup: Axis	Reference Signal Type	0=direction sensing reference point switch	1=pulse signal (0x47 is important, too)	2=pulse signal via negative limit	3=pulse signal via positive limit	4=no reference signal	5=reference signal at neg. limit switch (fnl)	6=reference signal at pos. limit switch (fpl)
+0x71=	0	4	INT	Control Algorithm: Axis	D Term Delay (No. Of Servo Cycles)
+0x72=	0	1	INT	System: System	Ignore Macro Error?	0=no	1=yes
+0x74=	0	4	FLOAT	System: Axis	Closed-Loop Velocity For HI Control (Phys. Unit/s)
+0x75=	0	4	FLOAT	System: Axis	Closed-Loop Acceleration For HI Control (Phys. Unit/s^2)
+0x76=	0	4	FLOAT	System: Axis	Closed-Loop Deceleration For HI Control (Phys. Unit/s^2)
+0x77=	0	4	INT	Stage Setup: Axis	Use Limit Switches Only For Reference Moves	0=use as limits	1=use only for reference moves
+0x78=	0	4	FLOAT	Stage Setup: Axis	Distance From Limit To Start Of Reference Search (Phys. Unit)
+0x79=	0	4	FLOAT	Stage Setup: Axis	Distance For Reference Search (Phys. Unit)
+0x7C=	0	4	FLOAT	Motor Setup: Axis	Maximum Motor Output (V)	min=0	max=24
+0x94=	0	4	FLOAT	Control Algorithm: Axis	Notch Filter Frequency 1 (Hz)
+0x95=	0	4	FLOAT	Control Algorithm: Axis	Notch Filter Edge 1	0.1 to 10
+0x130=	0	4	INT	System: Axis	Inhibit Motion Commands	0 = all motion commands are carried out, 1 = motion commands from macros inhibited, 2 = motion commands sent via RS-232 inhibited, 4 = motion commands sent via USB inhibited, 8 = motion commands sent via TCP/IP inhibited, 16 = motion commands sent via SPI inhibited.
+0x3003320=	1	4	INT	Stage Setup: Axis	Sensor Signal Type	0=no sensor	1=A/B	3=BISS relative (32bit)	4=BISS absolute (32bit)	5=BISS 24bit rel and 32bit abs	6=BISS 32bit abs and 24bit rel	7=BISS 24bit rel	8=BISS 24bit abs
+0x3003330=	1	4	FLOAT	Stage Setup: Axis	Abs Sensoroffset
+0x7000000=	0	4	FLOAT	Stage Setup: Axis	Range Limit Minimum
+0x7000001=	0	4	FLOAT	Stage Setup: Axis	Range Limit Maximum
+0x7000601=	0	4	CHAR	Stage Setup: Axis	Axis Unit
+0xE000200=	3	1	FLOAT	System: System	Servo Update Time
+0xF000100=	2	4	CHAR	Stage Setup: Axis	Stage Type
+0xF000200=	2	4	CHAR	Stage Setup: Axis	Stage Serial Number
+0xF000300=	2	4	CHAR	Stage Setup: Axis	Stage Assembly Date
+0xF000400=	2	4	INT	Stage Setup: Axis	Stage HW Version
+0x16000001=	0	1	INT	System: Recorder Channel	Recorded Points Per Trigger
+0x16000002=	0	1	INT	System: Recorder Channel	Clearing Of Record Table On Trigger
+0x16000003=	0	1	INT	System: Recorder Channel	Data Recorder Buffer Mode
+0x16000004=	3	1	INT	System: Recorder Channel	Data Recorder Buffer Overflow (read only)
+0x16000200=	1	1	INT	System: Recorder Channel	recorder max points
+0x22000020=	3	5	INT	System: System	Maximum Buffer Size
+end of help

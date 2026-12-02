@@ -1,0 +1,3 @@
+[Com_Para]
+0=115200
+tcpip_max_con=1
