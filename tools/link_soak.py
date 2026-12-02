@@ -1,31 +1,39 @@
 #!/usr/bin/env python3
-"""Query-only soak test of the USB link to a C-884.
+"""Query-only soak test of the link to a C-884, over USB or Ethernet.
 
 Sends many small queries and a few large multi-packet ones, then reports
 failures and round-trip latency. A healthy link shows zero failures and about
-1 ms per round trip.
+1 ms per round trip on either transport.
 
-usage: usb_soak.py [ROUNDS] [--serial SN]     (4 queries per round, default 500)
+usage: link_soak.py [ROUNDS] [--tcp HOST | --serial SN]
+       (4 queries per round, default 500 rounds, USB by default)
 """
 import argparse
 import hashlib
 import statistics
 import time
 
-from gcs_usb import GCSUSB
-
 SMALL = ("*IDN?", "POS?", "SRG? 1 1", "TIM?")
 STABLE = ("*IDN?", "SRG? 1 1")  # replies that must not change between rounds
+
+
+def open_client(args):
+    if args.tcp:
+        from gcs_tcp import GCSTCP
+        return GCSTCP(args.tcp)
+    from gcs_usb import GCSUSB
+    return GCSUSB(serial=args.serial)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("rounds", nargs="?", type=int, default=500)
-    parser.add_argument("--serial")
+    parser.add_argument("--tcp", metavar="HOST", help="connect over Ethernet instead of USB")
+    parser.add_argument("--serial", help="USB serial number, if several controllers are attached")
     args = parser.parse_args()
 
     latencies, failures, first = [], 0, {}
-    with GCSUSB(serial=args.serial) as gcs:
+    with open_client(args) as gcs:
         start = time.monotonic()
         for i in range(args.rounds):
             for cmd in SMALL:

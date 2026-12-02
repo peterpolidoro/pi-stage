@@ -1,0 +1,28 @@
+#RecordOptions 
+0=Nothing is recorded 
+1=Commanded Position of Axis 
+2=Actual Position of Axis 
+3=Position Error of Axis 
+44=Timestamp (TIM?) 
+70=Commanded Velocity of Axis 
+71=Commanded Acceleration of Axis 
+73=Motor Output of Axis 
+74=Kp of Axis 
+75=Ki of Axis 
+76=Kd of Axis 
+80=Signal Status Register of Axis 
+81=Analog input (Channel = 1 - 4) 
+86=Number of Trajectory Points in Buffer 
+87=Interpolation Data 
+91=Motor Current 
+#TriggerOptions 
+0=default setting 
+1=any command changing position (e.g. MOV) 
+2=next command 
+3=external trigger 
+6=any command changing position (e.g. MOV), reset trigger after execution 
+7=with SMO command, reset trigger after execution 
+#Additional information 
+8 record tables 
+8192 datapoints per table 
+end of help

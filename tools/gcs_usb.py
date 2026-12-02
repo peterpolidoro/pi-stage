@@ -4,7 +4,8 @@
 The C-884 enumerates as USB 1a72:101c with one vendor-specific interface and
 two bulk endpoints. GCS ASCII commands go straight over them: write the command
 plus LF to EP 0x01, read the reply from EP 0x81. No PI driver or DLL is needed
-on Linux, only libusb and write access to the device node (see udev/).
+on Linux, only libusb and write access to the device node (see udev/). On
+Windows this route does not exist; use gcs_tcp.py or PI's own software there.
 
 By default only query commands are allowed, so nothing can move an axis or
 change a stored parameter by accident. Note that ERR? clears the error code
@@ -17,53 +18,17 @@ usage:
 
 Run under Guix with:  guix shell -m manifest.scm -- python3 tools/gcs_usb.py
 """
-import argparse
-import sys
 import time
 
 import usb.core
 import usb.util
 
+from gcs_common import is_query, reply_complete, run_cli
+
 VID = 0x1A72  # Physik Instrumente
 PID = 0x101C  # C-884
 EP_OUT = 0x01
 EP_IN = 0x81
-
-# Single-byte commands that only report state. #24 (stop all axes) is excluded.
-SAFE_SINGLE_BYTE = {"#4", "#5", "#7", "#8"}
-
-DIAGNOSTIC_QUERIES = [
-    "*IDN?",     # identity and firmware version
-    "ERR?",      # pending error code; this is what the red ERR LED reflects
-    "VER?",      # ARM / DSP / FPGA firmware versions
-    "#7",        # controller ready? (0xB1 = ready, 0xB0 = busy)
-    "#4",        # status register, 16 bits per axis
-    "#5",        # motion status bitmask
-    "SAI? ALL",  # all axis identifiers, including deactivated ones
-    "CST?",      # stage type assigned to each axis
-    "SVO?",      # servo state
-    "FRF?",      # referenced?
-    "POS?",      # positions
-    "LIM?",      # has limit switches?
-    "IFC?",      # interface settings in use (IP address etc.)
-    "IFS?",      # interface settings stored as power-on defaults
-    "MAC?",      # stored macros
-    "MAC DEF?",  # startup macro
-    "ERR?",      # anything raised by the queries above
-]
-
-
-def is_query(cmd):
-    """True if cmd only reads state (ERR? does clear the error it reports)."""
-    words = cmd.split()
-    if not words:
-        return False
-    if words[0].startswith("#"):
-        return words[0] in SAFE_SINGLE_BYTE
-    if words[0].endswith("?"):
-        return True
-    # MAC DEF? and MAC ERR? are queries spelled as sub-commands.
-    return words[0].upper() == "MAC" and len(words) > 1 and words[1].endswith("?")
 
 
 class GCSUSB:
@@ -113,9 +78,8 @@ class GCSUSB:
     def read_reply(self, timeout=3.0, single_byte=False):
         """Read one complete GCS reply.
 
-        Every line ends in LF. In a multi-line reply all lines but the last end
-        in space + LF, so a bare LF marks the end. Replies to single-byte
-        commands may be binary (#7 answers 0xB1), so those end on a quiet bus.
+        Replies to single-byte commands may be binary (#7 answers 0xB1), so
+        those end on a quiet bus instead of on the GCS end-of-reply marker.
         """
         buf = b""
         deadline = time.monotonic() + timeout
@@ -126,7 +90,7 @@ class GCSUSB:
                 if buf and single_byte:
                     break
                 continue
-            if buf.endswith(b"\n") and not buf.endswith(b" \n"):
+            if reply_complete(buf):
                 break
         return buf
 
@@ -147,34 +111,13 @@ class GCSUSB:
         self.dev.write(EP_OUT, cmd.encode("ascii") + b"\n", timeout=2000)
 
 
-def format_reply(cmd, reply):
-    text = reply.decode("latin-1")
-    if cmd.startswith("#") and not text.strip().isprintable():
-        text = reply.hex(" ")
-    lines = text.rstrip("\n").split("\n") if reply else ["<no reply>"]
-    out = [f"{cmd:10s} -> {lines[0].rstrip()}"]
-    out += [f"{'':10s}    {line.rstrip()}" for line in lines[1:]]
-    return "\n".join(out)
-
-
 def main():
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("commands", nargs="*", help="GCS commands (default: diagnostic set)")
-    parser.add_argument("--serial", help="USB serial number, if several controllers are attached")
-    parser.add_argument("--allow-write", action="store_true",
-                        help="permit commands that are not queries (motion, parameter changes, RBT)")
-    args = parser.parse_args()
-    try:
-        gcs = GCSUSB(serial=args.serial, allow_write=args.allow_write)
-    except (RuntimeError, usb.core.USBError) as e:
-        sys.exit(f"cannot open controller: {e}")
-    with gcs:
-        for cmd in args.commands or DIAGNOSTIC_QUERIES:
-            if is_query(cmd) or cmd.startswith("#"):
-                print(format_reply(cmd, gcs.ask(cmd)))
-            else:
-                gcs.send(cmd)
-                print(f"{cmd:10s} -> (sent)")
+    run_cli(
+        __doc__.split("\n")[0],
+        lambda parser: parser.add_argument(
+            "--serial", help="USB serial number, if several controllers are attached"),
+        lambda args: GCSUSB(serial=args.serial, allow_write=args.allow_write),
+    )
 
 
 if __name__ == "__main__":

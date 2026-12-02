@@ -18,18 +18,23 @@ empty.
 
 ## `gcs/`
 
-Replies to GCS queries over USB:
+Raw replies to 49 GCS queries, one file per query, written by
+`tools/c884_snapshot.py` over TCP. The ones most worth having:
 
 | File | Query | Content |
 |---|---|---|
+| `HLP.txt` | `HLP?` | Every command this firmware accepts, with its syntax. |
 | `HPA.txt` | `HPA?` | Every parameter the firmware knows, with type and meaning. |
 | `SPA.txt` | `SPA?` | Parameter values in volatile memory (in use). |
 | `SEP.txt` | `SEP?` | Parameter values in non-volatile memory (power-on defaults). |
+| `IFC.txt`, `IFS.txt` | `IFC?`, `IFS?` | Interface settings in use and stored. |
+| `IDN.txt`, `VER.txt` | `*IDN?`, `VER?` | Identity and firmware versions. |
 
 `SPA.txt` and `SEP.txt` differ in one line only: parameter `0x95` (notch
 filter edge) on the unused axis 4.
 
-These three files were saved during the first diagnostic session and have had
-leading and trailing whitespace stripped from each line. Running
-`tools/c884_snapshot.py controller/C-884.4DC_SN120017558/gcs` replaces them
-with raw replies and adds the rest of the query set (`HLP?`, `IFC?`, ...).
+`IFC.txt` holds the address the controller had from DHCP at the time, which
+can change. `ERR.txt` holds 0 because the pending error had already been read.
+
+The parameter values are the same as in dumps taken over USB earlier that day,
+before a power cycle.

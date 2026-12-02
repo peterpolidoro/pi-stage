@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
-"""Save a query-only snapshot of a C-884's state and configuration over USB.
+"""Save a query-only snapshot of a C-884's state and configuration.
 
 Writes one text file per GCS query into OUTDIR, holding the raw reply. Useful
 as a configuration backup and for comparing a controller before and after a
 change, or against another unit.
 
-usage: c884_snapshot.py OUTDIR [--serial SN]
+usage: c884_snapshot.py OUTDIR [--tcp HOST | --serial SN]     (USB by default)
 """
 import argparse
 import pathlib
 import re
 import sys
-
-from gcs_usb import GCSUSB
 
 # ERR? comes first because reading it clears the code.
 QUERIES = [
@@ -33,13 +31,22 @@ def filename(cmd):
     return re.sub(r"[^A-Za-z0-9]+", "_", cmd.replace("*", "").replace("?", "")).strip("_") + ".txt"
 
 
+def open_client(args):
+    if args.tcp:
+        from gcs_tcp import GCSTCP
+        return GCSTCP(args.tcp)
+    from gcs_usb import GCSUSB
+    return GCSUSB(serial=args.serial)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("outdir", type=pathlib.Path)
-    parser.add_argument("--serial")
+    parser.add_argument("--tcp", metavar="HOST", help="connect over Ethernet instead of USB")
+    parser.add_argument("--serial", help="USB serial number, if several controllers are attached")
     args = parser.parse_args()
     args.outdir.mkdir(parents=True, exist_ok=True)
-    with GCSUSB(serial=args.serial) as gcs:
+    with open_client(args) as gcs:
         for cmd in QUERIES:
             reply = gcs.ask(cmd, timeout=8.0)
             (args.outdir / filename(cmd)).write_bytes(reply)

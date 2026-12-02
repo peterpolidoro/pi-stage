@@ -24,9 +24,11 @@ unless marked otherwise.
   driver to it by itself.
   - Linux: libusb is enough once the device node is writable. Install
     `udev/70-physik-instrumente.rules`.
-  - Windows: a driver from PI's software has to be installed before any PI
-    program can see the controller. (Expected from the descriptor; to be
-    confirmed by the Windows test.)
+  - Windows: a driver from PI's software has to be installed first. Without
+    it, Windows 11 lists the controller as `C-884` with problem code 28 (no
+    driver) and nothing can open it. Windows Update does not supply the
+    driver. PIPython's libusb path is not supported on Windows either, so
+    USB there means PI's driver plus PI's GCS DLL.
 - A round trip takes about 1 ms.
 
 ## GCS behaviour worth knowing
@@ -60,7 +62,7 @@ Error codes met so far (texts from the controller's on-board PIPython):
 
 | Code | Text | When |
 |---|---|---|
-| 216 | The connected stage has driven into a limit switch | Pending after power-on with no stages connected |
+| 216 | The connected stage has driven into a limit switch | Pending after every power-on with no stages connected |
 | 23 | Illegal axis or channel | After `SRG? 4 1` on the deactivated axis 4 |
 
 ## With no stage connected
@@ -88,8 +90,20 @@ running.
 ## Ethernet
 
 - GCS is served on TCP port 50000, IPv4 only, one connection at a time
-  (`IPMAXCONN=1`).
+  (`IPMAXCONN=1`). It behaves exactly as over USB, at about 1 ms per round
+  trip, and needs nothing from PI on the PC: `tools/gcs_tcp.py` uses a plain
+  socket, and PIPython's `PISocket` gateway works as well.
 - `IPSTART=1`, which in PI's convention means "get the address by DHCP".
+- The controller appears to ask for a lease only when it starts. Powered on
+  with the Ethernet cable attached it took one at once; on an earlier boot it
+  sat for over half an hour with `IPADR=0.0.0.0` on the same network. So
+  attach the cable before switching on.
+- The stored fallback address and mask (`IFS?`) are blank, so without a DHCP
+  server it will probably have no IPv4 address at all.
+- PI's search for controllers is a UDP broadcast of the two bytes `PI` to port
+  50000. The controller answers from its own port 50000 with
+  `C-884.4DC SN 120017558[1] -- listening on port 50000 --`.
+  `tools/gcs_tcp.py --search` does this.
 - The controller always has an IPv6 link-local address derived from its MAC
   (`fe80::821f:12ff:fe6f:8741`), even with no IPv4 address. `tools/lan_find.py`
   finds it that way.
@@ -105,7 +119,8 @@ running.
   every power-on, so file times on the FTP server are "time since boot". The
   FTP greeting shows the current value. `parameter.ini` is stamped
   1970-09-19, meaning it was last saved after 261 days of continuous running.
-- The motion firmware started 32 s after the Linux boot.
+- The motion firmware starts 32 to 34 s after the Linux boot, and rewrites
+  `axis_name.par` and `com_parameter.par` as it does.
 
 ## Configuration of this unit
 
@@ -123,7 +138,6 @@ No macros are stored and there is no startup macro. RS-232 is set to
 
 - Anything involving motion, motor outputs or encoder inputs.
 - RS-232.
-- PI's UDP search for controllers. A broadcast of `PI` to UDP port 50000 got no
-  answer, but the controller had no IPv4 address at the time, so that says
-  nothing about whether the payload is right.
-- GCS over TCP, for the same reason.
+- Ethernet without a DHCP server, such as a cable straight from a PC.
+- USB on Windows with PI's driver installed.
+- How soon after power-on the controller answers on USB and on TCP.

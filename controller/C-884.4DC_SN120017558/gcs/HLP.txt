@@ -1,0 +1,123 @@
+The following commands are valid: 
+#4 Request Status Register 
+#5 Request Motion Status 
+#7 Request Controller Ready Status 
+#8 Query If Macro Is Running 
+#24 Stop All Axes 
+*IDN? Get Device Identification 
+ACC {<AxisID> <Acceleration>} Set Closed-Loop Acceleration 
+ACC? [{<AxisID>}] Get Closed-Loop Acceleration 
+ADD <Variable> <FLOAT1> <FLOAT2> Add And Save To Variable 
+BRA {<AxisID> <BrakeState>} Set Brake Activation State 
+BRA? [{<AxisID>}] Get Brake Activation State 
+CCL <Level> [<PSWD>] Set Command Level 
+CCL? Get Command Level 
+CPY <Variable> <CMD?> Copy Into Variable 
+CST? [{<AxisID>}] Get Assignment Of Stages To Axes 
+CSV? Get Current Syntax Version 
+CTO {<TrigOutID> <CTOPam> <Value>} Set Configuration Of Trigger Output 
+CTO? [{<TrigOutID> <CTOPam>}] Get Configuration Of Trigger Output 
+DEC {<AxisID> <Deceleration>} Set Closed-Loop Deceleration 
+DEC? [{<AxisID>}] Get Closed-Loop Deceleration 
+DEL <uint> Delay The Command Interpreter (in ms; use only in macro) 
+DFH [{<AxisID>}] Define Home Position 
+DFH? [{<AxisID>}] Get Home Position Definition 
+DIO {<DIOID> <OutputOn>} Set Digital Output Lines 
+DIO? [{<DIOID>}] Get Digital Input Lines 
+DRC {<RecTableID> <Source> <RecOption>} Set Data Recorder Configuration 
+DRC? [{<RecTableID>}] Get Data Recorder Configuration 
+DRL? [{<RecTableID>}] Get Number of Recorded Points 
+DRR? [<StartPoint> <NumberOfPoints> [{<RecTableID>}]] Get Recorded Data Values 
+DRT {<RecTableID> <TriggerSource> <Value>} Set Data Recorder Trigger Source 
+DRT? [{<RecTableID>}] Get Data Recorder Trigger Source 
+ERR? Get Error Number 
+FED {<AxisID> <EdgeID> <Param>} Find Edge 
+FRF [{<AxisID>}] Fast Reference Move To Reference Switch 
+FRF? [{<AxisID>}] Get Referencing Result 
+GOH [{<AxisID>}] Go To Home Position 
+HDR? Get All Data Recorder Options 
+HDT {<HIDeviceID> <HIDeviceAxis> <HIDTableID>} Set HID Default Lookup Table 
+HDT? [{<HIDeviceID> <HIDeviceAxis>}] Get HID Default Lookup Table 
+HIA {<AxisID> <MotionParam> <HIDeviceID> <HIDeviceAxis>} Configure Control Done By HID Axis 
+HIA? [{<AxisID> <MotionParam>}] Get Configuration Of Control Done By HID Axis 
+HIB? [{<HIDeviceID> <HIDeviceButton>}] Get State Of HID Button 
+HIE? [{<HIDeviceID> <HIDeviceAxis>}] Get Deflection Of HID Axis 
+HIL {<HIDeviceID> <HIDeviceLED> <HIDLEDState>} Set State Of HID LED 
+HIL? [{<HIDeviceID> <HIDeviceLED>}] Get State Of HID LED 
+HIN {<AxisID> <HIDControlState>} Set Activation State For HID Control 
+HIN? [{<AxisID>}] Get Activation State Of HID Control 
+HIS {<HIDeviceID> <HIDItemID> <HIDPropID> <HIDPropValue>} Configure HI Device 
+HIS? [{<HIDeviceID> <HIDItemID> <HIDPropID>}] Get Configuration Of HI Device 
+HIT {<HIDTableID> <HIDTableAddr> <HIDTableValue>} Fill HID Lookup Table 
+HIT? [<StartPoint> [<NumberOfPoints> [{<HIDTableID>}]]] Get HID Lookup Table Values 
+HLP? Get List Of Available Commands 
+HLT [{<AxisID>}] Halt Motion Smoothly 
+HPA? Get List Of Available Parameters 
+HPV? Get List Of Possible Parameter Values 
+IFC {<InterfacePam> <PamValue>} Set Interface Parameters Temporarily 
+IFC? [{<InterfacePam>}] Get Current Interface Parameters 
+IFS <Pswd> {<InterfacePam> <PamValue>} Set Interface Parameters As Default Values 
+IFS? [{<InterfacePam>}] Get Interface Parameters As Default Values 
+JRC <Jump> <CMD?> <OP> <Value> Jump Relatively Depending On Condition (use only in macro) 
+JRL <Jump> Jump Relatively With Out Condition (use only in macro) 
+LIM? [{<AxisID>}] Indicate Limit Switches 
+MAC BEG|DEF|DEF?|DEL|END|ERR?|NSTART|START Call Macro Function 
+MAC? [<macroname>] List Macros 
+MAN? {<CMD>} Get Help String For Command 
+MAT <Variable> = <FLOAT1> <OP> <FLOAT2> Calculate And Save To Variable 
+MEX <CMD?> <OP> <Value> Stop Macro Execution Due To Condition (use only in macro) 
+MOV {<AxisID> <Position>} Set Target Position (start absolute motion) 
+MOV? [{<AxisID>}] Get Target Position 
+MVE {<AxisID> <Position>} Set Target Position For Vectorial Move (start absolute motion) 
+MVR {<AxisID> <Distance>} Set Target Relative To Current Position (start relative motion) 
+ONT? [{<AxisID>}] Get On-Target State 
+POS {<AxisID> <Position>} Set Real Position (does not cause motion) 
+POS? [{<AxisID>}] Get Real Position 
+RBT Reboot System 
+RMC? List Running Macros 
+RON {<AxisID> <ReferenceOn>} Set Reference Mode 
+RON? [{<AxisID>}] Get Reference Mode 
+RPA [{<ItemID> <PamID>}] Reset Volatile Memory Parameters 
+RTR <RecordTableRate> Set Record Table Rate (in servo cycles) 
+RTR? Get Record Table Rate 
+SAI {<AxisID> <NewIdentifier>} Set Current Axis Identifiers 
+SAI? [ALL] Get List Of Current Axis Identifiers 
+SEP <Pswd> {<ItemID> <PamID> <PamValue>} Set Non-Volatile Memory Parameters 
+SEP? [{<ItemID> <PamID>}] Get Non-Volatile Memory Parameters 
+SMO {<AxisID> <ControlValue>} Set Open-Loop Control Value (starts motion) 
+SMO? [{<AxisID>}] Get Control Value 
+SPA {<ItemID> <PamID> <PamValue>} Set Volatile Memory Parameters 
+SPA? [{<ItemID> <PamID>}] Get Volatile Memory Parameters 
+SRG? {<AxisID> <RegisterID>} Query Status Register Value 
+STE <AxisID> <Amplitude> Start Step And Response Measurement 
+STP Stop All Axes 
+SVO {<AxisID> <ServoState>} Set Servo Mode 
+SVO? [{<AxisID>}] Get Servo Mode 
+TAC? Tell Number Of Analog Input Lines 
+TAV? [{<AnalogInputID>}] Get Analog Input Voltage 
+TCV? [{<AxisID>}] Get Commanded Closed-Loop Velocity 
+TGA {<Trajectory> <Value>} Append Value To Trajectory 
+TGC {<Trajectory>} Clear All Values In Trajectory 
+TGF {<Trajectory>} Finalize Trajectory 
+TGL? {<Trajectory>} Get Number Of Values In Trajectory 
+TGS {<Trajectory>} Start Trajectory 
+TGT {<Timing>} Set Trajectory Timing 
+TGT? Get Trajectory Timing 
+TIM [<float>] Set Timer Value 
+TIM? Get Timer Value 
+TIO? Tell Number Of Digital I/O Lines 
+TMN? [{<AxisID>}] Get Minimum Commandable Position 
+TMX? [{<AxisID>}] Get Maximum Commandable Position 
+TNR? Get Number Of Record Tables 
+TRO {<TrigOutID> <TrigMode>} Set Trigger Output State 
+TRO? [{<TrigOutID>}] Get Trigger Output State 
+TRS? [{<AxisID>}] Indicate Reference Switch 
+TVI? Tell Valid Character Set For Axis Identifiers 
+VAR <Variable> <String> Set Variable Value 
+VAR? [{<Variable>}] Get Variable Value 
+VEL {<AxisID> <Velocity>} Set Closed-Loop Velocity 
+VEL? [{<AxisID>}] Get Closed-Loop Velocity 
+VER? Get Versions Of Firmware And Drivers 
+WAC <CMD?> <OP> <value> Wait For Condition (use only in macro) 
+WPA <Pswd> [{<ItemID> <PamID>}] Save Parameters To Non-Volatile Memory 
+end of help
