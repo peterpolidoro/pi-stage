@@ -1,6 +1,7 @@
-# C-884.4DC, serial 120017558 — configuration backup
+# C-884.4DC, serial 120017558 — configuration backup and recordings
 
-Captured 2026-12-02 with no stages connected.
+The configuration backup (`ftp/`, `gcs/`) was captured 2026-12-02 with no
+stages connected.
 
 ## `ftp/parameter/`
 
@@ -38,3 +39,16 @@ can change. `ERR.txt` holds 0 because the pending error had already been read.
 
 The parameter values are the same as in dumps taken over USB earlier that day,
 before a power cycle.
+
+## `motion-2026-12-03/`
+
+Recordings of the motion tests made on 2026-12-03 with the three stages
+attached, and logic analyzer captures of the motor socket's PWM pins. Its own
+`README.md` explains the file names; `docs/diagnosis-2026-12-03.md` says what
+they show. About 26 MB.
+
+## `motion-2026-12-04/`
+
+Recordings of the motion tests made on 2026-12-04 with a second set of the
+same three stages attached. Its own `README.md` explains the file names;
+`docs/diagnosis-2026-12-04.md` says what they show. About 25 MB.
